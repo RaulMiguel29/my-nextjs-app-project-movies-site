@@ -1,6 +1,5 @@
 import { useState, useMemo, useRef, useEffect } from 'react'
 import Head from 'next/head'
-import Image from 'next/image'
 
 interface Movie {
   id: number
@@ -212,7 +211,7 @@ export default function MovieGallery() {
       <div className="flex items-center gap-1">
         {[...Array(5)].map((_, i) => (
           <span key={i} className="text-xl">
-            {i < fullStars ? '⭐' : i === fullStars && hasHalfStar ? '½' : '☆'}
+            {i < fullStars ? '★' : (i === fullStars && hasHalfStar ? '½' : '☆')}
           </span>
         ))}
         <span className="text-gray-400 text-sm ml-2">({rating}/10)</span>
@@ -223,7 +222,7 @@ export default function MovieGallery() {
   return (
     <>
       <Head>
-        <title>CineGallery | Movie & Photo Collection</title>
+        <title>CineGallery | Movie and Photo Collection</title>
         <meta name="description" content="Explore our curated collection of movies with stunning photos, posters, and detailed information" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       </Head>
@@ -232,22 +231,21 @@ export default function MovieGallery() {
         {/* Hero Section */}
         <div className="relative overflow-hidden bg-gradient-to-r from-purple-600 via-pink-600 to-red-600">
           <div className="absolute inset-0 bg-black opacity-50"></div>
-          <div className="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"%3E%3Ccircle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/%3E%3C/svg%3E')] opacity-20"></div>
           <div className="relative max-w-7xl mx-auto px-4 py-20 text-center">
             <div className="inline-flex items-center gap-3 bg-white/10 backdrop-blur-lg rounded-full px-4 py-2 mb-6">
               <span className="text-3xl animate-pulse">🎬</span>
               <span className="text-white font-semibold">CineGallery</span>
             </div>
-            <h1 className="text-4xl md:text-6xl font-bold text-white mb-4 animate-fade-in-up">
+            <h1 className="text-4xl md:text-6xl font-bold text-white mb-4">
               Discover Amazing
-              <span className="bg-gradient-to-r from-yellow-400 to-orange-500 bg-clip-text text-transparent"> Movies & Photos</span>
+              <span className="bg-gradient-to-r from-yellow-400 to-orange-500 bg-clip-text text-transparent"> Movies and Photos</span>
             </h1>
-            <p className="text-xl text-gray-200 max-w-2xl mx-auto animate-fade-in-up animation-delay-200">
+            <p className="text-xl text-gray-200 max-w-2xl mx-auto">
               Explore our curated collection of cinematic masterpieces with stunning visuals and detailed information
             </p>
             
             {/* Search Bar */}
-            <div className="max-w-2xl mx-auto mt-8 animate-fade-in-up animation-delay-400">
+            <div className="max-w-2xl mx-auto mt-8">
               <div className="relative">
                 <input
                   ref={searchInputRef}
@@ -300,7 +298,7 @@ export default function MovieGallery() {
                   onClick={getRandomMovie}
                   className="bg-gradient-to-r from-purple-600 to-pink-600 px-4 py-2 rounded-xl text-white font-semibold hover:shadow-lg transition"
                 >
-                  🎲 Random Movie
+                  Random Movie
                 </button>
               </div>
               
@@ -497,7 +495,7 @@ export default function MovieGallery() {
                         onClick={() => setShowPhotos(true)}
                         className="px-6 py-2 bg-purple-600 rounded-xl text-white font-semibold hover:bg-purple-700 transition"
                       >
-                        📸 View Photos ({selectedMovie.photos.length})
+                        View Photos ({selectedMovie.photos.length})
                       </button>
                       <a
                         href={selectedMovie.trailer}
@@ -505,7 +503,7 @@ export default function MovieGallery() {
                         rel="noopener noreferrer"
                         className="px-6 py-2 bg-red-600 rounded-xl text-white font-semibold hover:bg-red-700 transition inline-flex items-center gap-2"
                       >
-                        ▶ Watch Trailer
+                        Watch Trailer
                       </a>
                     </div>
                   </div>
@@ -565,38 +563,6 @@ export default function MovieGallery() {
       </div>
 
       <style jsx>{`
-        @keyframes fade-in-up {
-          from {
-            opacity: 0;
-            transform: translateY(30px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-        
-        @keyframes fade-in {
-          from { opacity: 0; }
-          to { opacity: 1; }
-        }
-        
-        .animate-fade-in-up {
-          animation: fade-in-up 0.6s ease-out;
-        }
-        
-        .animate-fade-in {
-          animation: fade-in 0.5s ease-out;
-        }
-        
-        .animation-delay-200 {
-          animation-delay: 0.2s;
-        }
-        
-        .animation-delay-400 {
-          animation-delay: 0.4s;
-        }
-        
         .line-clamp-2 {
           display: -webkit-box;
           -webkit-line-clamp: 2;
